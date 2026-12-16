@@ -82,3 +82,37 @@ footer {
         flex-direction: column;
     }
 }
+
+form {
+    max-width: 380px;
+}
+
+form label {
+    display: block;
+    margin-top: 12px;
+}
+
+form input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font: inherit;
+}
+
+form button {
+    margin-top: 18px;
+    padding: 8px 14px;
+    border: 1px solid #333;
+    background: #333;
+    color: #fff;
+    border-radius: 3px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.error {
+    margin: 4px 0;
+    color: #a30000;
+    font-size: 14px;
+}
