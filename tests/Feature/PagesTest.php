@@ -8,7 +8,7 @@ class PagesTest extends TestCase
 {
     public function test_home_page(): void
     {
-        $this->get('/')->assertOk()->assertSee('Добро пожаловать!');
+        $this->get('/')->assertOk()->assertSee('Новости');
     }
 
     public function test_about_page(): void

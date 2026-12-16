@@ -41,3 +41,44 @@ h1 {
 footer {
     font-size: 14px;
 }
+
+.article {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.article h2 {
+    margin: 4px 0;
+    font-size: 20px;
+}
+
+.article p {
+    margin: 0;
+}
+
+.article time {
+    color: #555;
+    font-size: 14px;
+}
+
+.preview {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.full-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .article {
+        flex-direction: column;
+    }
+}

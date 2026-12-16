@@ -1,10 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MainController;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [MainController::class, 'index'])->name('home');
+Route::get('/galery/{id}', [MainController::class, 'galery'])
+    ->whereNumber('id')->name('galery');
 
 Route::get('/about', function () {
     return view('about');
