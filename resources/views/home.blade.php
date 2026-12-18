@@ -4,16 +4,24 @@
 
 @section('content')
     <h1>Новости</h1>
-    @foreach ($articles as $article)
+    @auth
+        <p><a href="{{ route('articles.create') }}">Создать статью</a></p>
+    @endauth
+
+    @forelse ($articles as $article)
         <article class="article">
-            <a href="{{ route('galery', ['id' => $loop->iteration]) }}">
-                <img class="preview" src="{{ asset($article['preview_image']) }}" alt="{{ $article['name'] }}">
+            <a href="{{ route('articles.show', $article) }}">
+                <img class="preview" src="{{ asset($article->preview_image) }}" alt="{{ $article->name }}">
             </a>
             <div>
-                <time>{{ $article['date'] }}</time>
-                <h2>{{ $article['name'] }}</h2>
-                <p>{{ $article['shortDesc'] ?? \Illuminate\Support\Str::limit($article['desc'], 150) }}</p>
+                <time>{{ $article->date->format('d.m.Y') }}</time>
+                <h2><a href="{{ route('articles.show', $article) }}">{{ $article->name }}</a></h2>
+                <p>{{ $article->shortDesc }}</p>
             </div>
         </article>
-    @endforeach
+    @empty
+        <p>Статей пока нет.</p>
+    @endforelse
+
+    {{ $articles->links('articles.pagination') }}
 @endsection

@@ -9,7 +9,7 @@ class ArticlesTest extends TestCase
     public function test_articles_are_loaded_from_json(): void
     {
         $articles = json_decode(file_get_contents(public_path('articles.json')), true);
-        $this->get('/')
+        $this->get('/json-news')
             ->assertOk()
             ->assertViewHas('articles', $articles)
             ->assertSee('What is Lorem Ipsum?')

@@ -12,11 +12,24 @@
             <a href="{{ route('home') }}">Главная</a>
             <a href="{{ route('about') }}">О нас</a>
             <a href="{{ route('contacts') }}">Контакты</a>
-            <a href="{{ route('signin') }}">Регистрация</a>
+            <a href="{{ route('json-news') }}">Новости из JSON</a>
+            @guest
+                <a href="{{ route('signin') }}">Регистрация</a>
+                <a href="{{ route('login') }}">Вход</a>
+            @else
+                <span>{{ auth()->user()->name }}</span>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Выход</button>
+                </form>
+            @endguest
         </nav>
     </header>
 
     <main>
+        @if (session('success'))
+            <p class="success">{{ session('success') }}</p>
+        @endif
         @yield('content')
     </main>
 

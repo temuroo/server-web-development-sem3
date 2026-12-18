@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class PagesTest extends TestCase
 {
+    use RefreshDatabase;
     public function test_home_page(): void
     {
         $this->get('/')->assertOk()->assertSee('Новости');

@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MainController;
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 
-Route::get('/', [MainController::class, 'index'])->name('home');
+Route::get('/', [ArticleController::class, 'index'])->name('home');
+
+// ЛР 2: исходный список из JSON и галерея сохранены.
+Route::get('/json-news', [MainController::class, 'index'])->name('json-news');
 Route::get('/galery/{id}', [MainController::class, 'galery'])
     ->whereNumber('id')->name('galery');
 
@@ -12,7 +16,6 @@ Route::get('/about', function () {
     return view('about');
 })->name('about');
 
-// Передаём массив контактов в представление.
 Route::get('/contacts', function () {
     $contacts = [
         ['name' => 'Электронная почта', 'value' => 'info@example.com'],
@@ -22,5 +25,22 @@ Route::get('/contacts', function () {
     return view('contacts', ['contacts' => $contacts]);
 })->name('contacts');
 
-Route::get('/signin', [AuthController::class, 'create'])->name('signin');
-Route::post('/signin', [AuthController::class, 'registration'])->name('registration');
+Route::middleware('guest')->group(function () {
+    Route::get('/signin', [AuthController::class, 'create'])->name('signin');
+    Route::post('/signin', [AuthController::class, 'registration'])->name('registration');
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::post('/login', [AuthController::class, 'authenticate'])
+        ->middleware('throttle:10,1')->name('authenticate');
+});
+
+// Гости могут читать новости, изменять их могут только вошедшие пользователи.
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/article', [ArticleController::class, 'store'])->name('articles.store');
+    Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+    Route::put('/article/{article}', [ArticleController::class, 'update'])->name('articles.update');
+    Route::delete('/article/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+});
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::get('/article/{article}', [ArticleController::class, 'show'])->name('articles.show');

@@ -12,7 +12,7 @@ class MainController extends Controller
 
     public function index()
     {
-        return view('home', ['articles' => $this->articles()]);
+        return view('json-news', ['articles' => $this->articles()]);
     }
 
     public function galery(int $id)

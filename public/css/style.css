@@ -116,3 +116,33 @@ form button {
     color: #a30000;
     font-size: 14px;
 }
+
+form textarea, form select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    font: inherit;
+}
+
+.article-text {
+    white-space: pre-wrap;
+}
+
+.pagination {
+    margin: 20px 0;
+    gap: 12px;
+}
+
+.success {
+    color: #176b34;
+}
+
+nav form {
+    display: inline;
+}
+
+nav form button {
+    margin: 0;
+    padding: 2px 8px;
+}
