@@ -5,6 +5,7 @@ use App\Http\Controllers\MainController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\NotificationController;
 
 Route::get('/', [ArticleController::class, 'index'])->name('home');
 
@@ -36,6 +37,7 @@ Route::middleware('guest')->group(function () {
 
 // Гости читают новости; политики разрешают управление только модератору.
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/notifications/{id}', [NotificationController::class, 'show'])->name('notifications.show');
     Route::get('/article/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/article', [ArticleController::class, 'store'])->name('articles.store');
     Route::get('/article/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');

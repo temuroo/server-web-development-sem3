@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
     <header>
@@ -24,6 +25,15 @@
                 <a href="{{ route('login') }}">Вход</a>
             @else
                 <span>{{ auth()->user()->name }}</span>
+                @php($notifications = auth()->user()->unreadNotifications()->get())
+                <details>
+                    <summary>Уведомления ({{ $notifications->count() }})</summary>
+                    @forelse ($notifications as $notification)
+                        <p><a href="{{ route('notifications.show', $notification->id) }}">{{ $notification->data['name'] }}</a></p>
+                    @empty
+                        <p>Нет новых уведомлений.</p>
+                    @endforelse
+                </details>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit">Выход</button>
@@ -33,6 +43,7 @@
     </header>
 
     <main>
+        <div id="app"></div>
         @if (session('success'))
             <p class="success">{{ session('success') }}</p>
         @endif

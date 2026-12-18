@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\User;
-use App\Mail\NewArticleMail;
-use Illuminate\Support\Facades\Mail;
+use App\Jobs\VeryLongJob;
+use App\Events\NewArticleEvent;
+use App\Notifications\NewArticleNotification;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -29,9 +31,12 @@ class ArticleController extends Controller
         $this->authorize('create', Article::class);
         $article = Article::create($this->validateArticle($request));
 
-        foreach (User::moderators()->get() as $moderator) {
-            Mail::to($moderator->email)->send(new NewArticleMail($article));
-        }
+        VeryLongJob::dispatch($article);
+        NewArticleEvent::dispatch($article);
+        Notification::send(
+            User::readers()->whereKeyNot($request->user()->id)->get(),
+            new NewArticleNotification($article)
+        );
 
         return redirect()->route('articles.show', $article)->with('success', 'Статья создана.');
     }
