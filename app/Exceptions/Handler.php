@@ -23,6 +23,8 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
+        $this->shouldRenderJsonWhen(fn ($request, $e) => $request->is('api/*') || $request->expectsJson());
+
         $this->reportable(function (Throwable $e) {
             //
         });

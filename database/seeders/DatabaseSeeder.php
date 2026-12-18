@@ -33,5 +33,6 @@ class DatabaseSeeder extends Seeder
 
         // Дополнительные тестовые статьи для пагинации.
         Article::factory()->count(12)->create();
+        \Illuminate\Support\Facades\Cache::flush();
     }
 }

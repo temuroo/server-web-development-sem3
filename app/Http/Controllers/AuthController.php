@@ -17,24 +17,7 @@ class AuthController extends Controller
     // Валидация и сохранение нового пользователя.
     public function registration(Request $request)
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'max:72'],
-        ], [
-            'name.required' => 'Введите имя.',
-            'email.required' => 'Введите email.',
-            'email.email' => 'Введите корректный email.',
-            'email.unique' => 'Такой email уже зарегистрирован.',
-            'password.required' => 'Введите пароль.',
-            'password.min' => 'Пароль должен содержать не менее 8 символов.',
-            'password.max' => 'Пароль должен содержать не более 72 символов.',
-            'max' => 'Превышена допустимая длина поля.',
-            'string' => 'Поле должно содержать текст.',
-        ]);
-
-        $data['password'] = Hash::make($data['password']);
-        User::create($data);
+        $this->registerUser($request);
 
         return redirect()->route('login')->with('success', 'Регистрация завершена. Войдите в аккаунт.');
     }
@@ -73,5 +56,28 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
+    }
+
+    protected function registerUser(Request $request): User
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'max:72'],
+        ], [
+            'name.required' => 'Введите имя.',
+            'email.required' => 'Введите email.',
+            'email.email' => 'Введите корректный email.',
+            'email.unique' => 'Такой email уже зарегистрирован.',
+            'password.required' => 'Введите пароль.',
+            'password.min' => 'Пароль должен содержать не менее 8 символов.',
+            'password.max' => 'Пароль должен содержать не более 72 символов.',
+            'max' => 'Превышена допустимая длина поля.',
+            'string' => 'Поле должно содержать текст.',
+        ]);
+
+        $data['password'] = Hash::make($data['password']);
+        return User::create($data);
+
     }
 }

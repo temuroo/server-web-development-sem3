@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Article;
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class CommentController extends Controller
 {
@@ -32,6 +33,7 @@ class CommentController extends Controller
     {
         $this->authorize('moderate-comments');
         $comment->update(['approved' => true]);
+        Cache::forget("article.{$comment->article_id}");
 
         return redirect()->route('comments.index')->with('success', 'Комментарий принят.');
     }
@@ -40,6 +42,7 @@ class CommentController extends Controller
     {
         $this->authorize('moderate-comments');
         $comment->delete();
+        Cache::forget("article.{$comment->article_id}");
 
         return redirect()->route('comments.index')->with('success', 'Комментарий отклонён.');
     }

@@ -50,4 +50,4 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::get('/article/{article}', [ArticleController::class, 'show'])->name('articles.show');
+Route::get('/article/{article}', [ArticleController::class, 'show'])->middleware('article.view')->name('articles.show');
