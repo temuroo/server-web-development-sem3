@@ -21,6 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role_id',
     ];
 
     /**
@@ -42,4 +43,36 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            $user->role_id ??= Role::firstOrCreate(['name' => 'reader'])->id;
+        });
+    }
+
+    public function role(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    public function isModerator(): bool
+    {
+        return $this->role?->name === 'moderator';
+    }
+
+    public function isReader(): bool
+    {
+        return $this->role?->name === 'reader';
+    }
+
+    public function scopeModerators($query)
+    {
+        return $query->whereHas('role', fn ($role) => $role->where('name', 'moderator'));
+    }
+
+    public function scopeReaders($query)
+    {
+        return $query->whereHas('role', fn ($role) => $role->where('name', 'reader'));
+    }
 }

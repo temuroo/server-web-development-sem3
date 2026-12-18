@@ -55,9 +55,9 @@ class ArticleCrudTest extends TestCase
         $this->assertDatabaseCount('articles', 1);
     }
 
-    public function test_authenticated_user_creates_reads_updates_and_deletes_article(): void
+    public function test_moderator_creates_reads_updates_and_deletes_article(): void
     {
-        $this->actingAs(User::factory()->create(), 'web');
+        $this->actingAs(User::factory()->moderator()->create(), 'web');
 
         $this->get(route('articles.create'))->assertOk()->assertSee('name="_token"', false);
         $this->post(route('articles.store'), $this->data())->assertRedirect();
@@ -77,7 +77,7 @@ class ArticleCrudTest extends TestCase
 
     public function test_create_and_update_validate_input(): void
     {
-        $this->actingAs(User::factory()->create(), 'web');
+        $this->actingAs(User::factory()->moderator()->create(), 'web');
         $article = Article::factory()->create();
         $invalid = array_merge($this->data(), ['name' => '', 'preview_image' => '../.env', 'date' => 'bad']);
         $this->postJson(route('articles.store'), $invalid)

@@ -4,9 +4,6 @@
 
 @section('content')
     <h1>Новости</h1>
-    @auth
-        <p><a href="{{ route('articles.create') }}">Создать статью</a></p>
-    @endauth
 
     @forelse ($articles as $article)
         <article class="article">

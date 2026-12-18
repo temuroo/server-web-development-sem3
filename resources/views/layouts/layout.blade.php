@@ -13,6 +13,12 @@
             <a href="{{ route('about') }}">О нас</a>
             <a href="{{ route('contacts') }}">Контакты</a>
             <a href="{{ route('json-news') }}">Новости из JSON</a>
+            @can('create', \App\Models\Article::class)
+                <a href="{{ route('articles.create') }}">Создать новость</a>
+            @endcan
+            @can('moderate-comments')
+                <a href="{{ route('comments.index') }}">Модерация комментариев</a>
+            @endcan
             @guest
                 <a href="{{ route('signin') }}">Регистрация</a>
                 <a href="{{ route('login') }}">Вход</a>

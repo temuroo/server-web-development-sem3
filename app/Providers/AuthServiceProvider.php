@@ -2,25 +2,25 @@
 
 namespace App\Providers;
 
-// use Illuminate\Support\Facades\Gate;
+use App\Models\Article;
+use App\Models\User;
+use App\Policies\ArticlePolicy;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
-    /**
-     * The model to policy mappings for the application.
-     *
-     * @var array<class-string, class-string>
-     */
     protected $policies = [
-        //
+        Article::class => ArticlePolicy::class,
     ];
 
-    /**
-     * Register any authentication / authorization services.
-     */
     public function boot(): void
     {
-        //
+        // Модератор проходит проверку до остальных шлюзов и политик.
+        Gate::before(fn (User $user) => $user->isModerator() ? true : null);
+
+        Gate::define('moderate-comments', fn (User $user) =>
+            Response::deny('Модерация доступна только модератору.'));
     }
 }

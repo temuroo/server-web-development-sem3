@@ -23,7 +23,7 @@ class AuthenticationTest extends TestCase
         $tokenId = session('auth_token_id');
         $this->assertNotNull($tokenId);
         $this->assertDatabaseHas('personal_access_tokens', ['id' => $tokenId, 'tokenable_id' => $user->id]);
-        $this->get('/article/create')->assertOk();
+        $this->get('/article/create')->assertForbidden();
 
         $this->post('/logout')->assertRedirect('/');
         $this->assertGuest('web');

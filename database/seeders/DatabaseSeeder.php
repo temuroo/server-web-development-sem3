@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(RoleSeeder::class);
+
         // При повторном запуске не создаём дубликаты.
         if (Article::exists()) {
             return;

@@ -41,4 +41,11 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function moderator(): static
+    {
+        return $this->state(fn () => [
+            'role_id' => \App\Models\Role::firstOrCreate(['name' => 'moderator'])->id,
+        ]);
+    }
 }

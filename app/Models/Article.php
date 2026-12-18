@@ -16,4 +16,14 @@ class Article extends Model
     protected $casts = [
         'date' => 'date',
     ];
+
+    public function comments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function approvedComments(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->comments()->where('approved', true);
+    }
 }

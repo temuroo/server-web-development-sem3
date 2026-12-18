@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\User;
+use App\Mail\NewArticleMail;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 
 class ArticleController extends Controller
@@ -17,28 +20,38 @@ class ArticleController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Article::class);
         return view('articles.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorize('create', Article::class);
         $article = Article::create($this->validateArticle($request));
+
+        foreach (User::moderators()->get() as $moderator) {
+            Mail::to($moderator->email)->send(new NewArticleMail($article));
+        }
 
         return redirect()->route('articles.show', $article)->with('success', 'Статья создана.');
     }
 
     public function show(Article $article)
     {
+        $article->load('approvedComments.user');
+
         return view('articles.show', compact('article'));
     }
 
     public function edit(Article $article)
     {
+        $this->authorize('update', $article);
         return view('articles.edit', compact('article'));
     }
 
     public function update(Request $request, Article $article)
     {
+        $this->authorize('update', $article);
         $article->update($this->validateArticle($request));
 
         return redirect()->route('articles.show', $article)->with('success', 'Статья обновлена.');
@@ -46,6 +59,7 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        $this->authorize('delete', $article);
         $article->delete();
 
         return redirect()->route('home')->with('success', 'Статья удалена.');
